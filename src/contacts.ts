@@ -8,7 +8,7 @@ export interface Book {
 }
 
 
-interface SearchRequest {
+export interface SearchRequest {
     query: string
     category: "all" | Category
     onlyAvailable: boolean
