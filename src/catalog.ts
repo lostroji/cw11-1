@@ -1,4 +1,4 @@
-import type { Book, Page, Result, SearchRequest } from "./contacts.ts"
+import type {Book, Page, Result, SearchRequest} from "./contacts.ts"
 
 const bookList: Book[] = [
     {
@@ -37,12 +37,7 @@ async function searchBooks(request: SearchRequest, serviceAvailable = true): Pro
     }
 
     const foundBooks = bookList.filter(item => item.title.trim() === request.query.trim())
-
-    // if ( typeof foundBooks === "undefined") {
-    //     return []
-    // }
-
-    const items = foundBooks.length === 0? []: foundBooks.slice(0, request.limit)
+    const items = foundBooks.length === 0 ? [] : foundBooks.slice(0, request.limit)
 
     return {
         ok: true,
