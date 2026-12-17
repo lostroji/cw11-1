@@ -1,6 +1,6 @@
 import type { Book, Page, Result, SearchRequest } from "./contacts.ts"
 
-const bookList: Book[] = [
+ export const bookList: Book[] = [
     {
         id: "b1",
         title: "HTML Basics Web",
