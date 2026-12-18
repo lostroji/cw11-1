@@ -1,6 +1,6 @@
-import type {Book, Page, Result, SearchRequest} from "./contacts.ts"
+import type {Book, Page, Result, SearchRequest, Category} from "./contacts.ts"
 
- export const bookList: Book[] = [
+export const bookList: Book[] = [
     {
         id: "b1",
         title: "HTML Basics Web",
@@ -21,32 +21,35 @@ import type {Book, Page, Result, SearchRequest} from "./contacts.ts"
     }
 ]
 
-async function searchBooks(request: SearchRequest, serviceAvailable = true): Promise<Result<Page<Book>>> {
-    if (request.limit < 1 || request.limit > 3 || typeof request.limit !== "number") {
+export async function searchBooks(request: SearchRequest, serviceAvailable = true): Promise<Result<Page<Book>>> {
+    if (request.limit < 1 || request.limit > 3 || !Number.isInteger(request.limit)) {
         return {
             ok: false, code: "INVALID_LIMIT",
-            message: "Invalid limit"
+            message: "Limit must be an integer from 1 to 3"
         }
     }
     if (!serviceAvailable) {
         return {
             ok: false,
             code: "UNAVAILABLE",
-            message: "Unavailable Data"
+            message: "Catalog is unavailable"
         }
     }
 
-    const foundBooks = bookList.filter(item => item.title.trim() === request.query.trim())
-    const items = foundBooks.length === 0 ? [] : foundBooks.slice(0, request.limit)
+    let foundBooks
+    if (request.category === "all") {
+        foundBooks = bookList.filter(item => item.title.trim().toLowerCase().includes(request.query.trim().toLocaleLowerCase()))
+    } else {
+        foundBooks = bookList.filter(item => item.title.trim().toLowerCase().includes(request.query.trim().toLocaleLowerCase()) && item.category === request.category)
+    }
+
 
     return {
         ok: true,
         data: {
-            total: foundBooks.length,
-            items: items
+            total: request.onlyAvailable ? foundBooks.filter(item => item.available).length : foundBooks.length,
+            items: foundBooks.length === 0 ? [] : foundBooks.slice(0, request.limit)
         }
     }
-
-
 }
 

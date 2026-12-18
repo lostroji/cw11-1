@@ -1,4 +1,4 @@
-type Category = "web" | "design"
+export type Category = "web" | "design"
 
 export interface Book {
     id: string
